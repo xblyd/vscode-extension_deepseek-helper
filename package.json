@@ -1,0 +1,132 @@
+{
+  "name": "deepseek-helper",
+  "displayName": "DeepSeek Helper",
+  "publisher": "deepseeekhelper",
+  "description": "DeepSeek AI助手，提供代码解释、优化和智能问答功能",
+  "version": "1.2.4",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "dist/extension.js",
+  "icon": "resources/icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "deepseekHelper.explainCode",
+        "title": "解释代码",
+        "category": "DeepSeek"
+      },
+      {
+        "command": "deepseekHelper.optimizeCode",
+        "title": "优化代码",
+        "category": "DeepSeek"
+      },
+      {
+        "command": "deepseekHelper.askQuestion",
+        "title": "DeepSeek AI 助手",
+        "category": "DeepSeek"
+      },
+      {
+        "command": "deepseekHelper.applySuggestion",
+        "title": "应用建议",
+        "category": "DeepSeek"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "deepseekHelper.askQuestion",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "deepseekHelper.explainCode",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "deepseekHelper.optimizeCode",
+        "key": "ctrl+shift+o",
+        "mac": "cmd+shift+o",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "deepseekHelper.askQuestion",
+          "group": "deepseek@1",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "deepseekHelper.explainCode",
+          "when": "editorHasSelection",
+          "group": "deepseek@2"
+        },
+        {
+          "command": "deepseekHelper.optimizeCode",
+          "when": "editorHasSelection",
+          "group": "deepseek@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "deepseekHelper.askQuestion"
+        },
+        {
+          "command": "deepseekHelper.explainCode",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "deepseekHelper.optimizeCode",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DeepSeek Helper",
+      "properties": {
+        "deepseekHelper.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "DeepSeek API密钥",
+          "scope": "application"
+        },
+        "deepseekHelper.maxFunctionLength": {
+          "type": "number",
+          "default": 50,
+          "description": "函数最大行数阈值",
+          "scope": "application"
+        },
+        "deepseekHelper.apiUrl": {
+          "type": "string",
+          "default": "https://api.deepseek.com/v1/chat/completions",
+          "description": "DeepSeek API URL",
+          "scope": "application"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "clean": "rimraf dist out"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "esbuild": "^0.19.12",
+    "rimraf": "^3.0.2",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "zod": "^3.22.0"
+  }
+}
